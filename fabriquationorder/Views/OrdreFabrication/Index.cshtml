@@ -1,0 +1,49 @@
+﻿@model IEnumerable<FabricationDotNet.Models.OrdreFabrication>
+@{
+    ViewData["Title"] = "Ordres"; Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="flex-between">
+    <div class="page-header">
+        <p class="page-tag" style="color:#f97316">Production</p>
+        <h1 class="page-title">Ordres de fabrication</h1>
+    </div>
+    <a class="btn-primary" href="/OrdreFabrication/Create">+ Nouvel ordre</a>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Projet</th>
+                <th>Produit</th>
+                <th>Qté</th>
+                <th>Date</th>
+                <th>État</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var o in Model)
+            {
+                <tr>
+                    <td class="td-id">#@o.Id</td>
+                    <td class="td-primary">@o.Projet</td>
+                    <td>@(o.Produit?.Nom ?? "—")</td>
+                    <td>@o.Quantite</td>
+                    <td>@o.Date.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <span class="badge badge-@o.Etat.ToLower()">@o.Etat.Replace("_", " ")</span>
+                    </td>
+                    <td>
+                        <div class="flex-gap">
+                            <a class="btn-edit" href="/OrdreFabrication/Edit/@o.Id">Modifier</a>
+                            <a class="btn-danger" href="/OrdreFabrication/Delete/@o.Id" onclick="return confirm('Supprimer cet ordre ?')">Supprimer</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

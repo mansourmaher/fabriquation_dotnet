@@ -1,0 +1,45 @@
+﻿@model IEnumerable<FabricationDotNet.Models.Produit>
+@{
+    ViewData["Title"] = "Produits"; Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="flex-between">
+    <div class="page-header">
+        <p class="page-tag" style="color:#3b82f6">Inventaire</p>
+        <h1 class="page-title">Produits</h1>
+    </div>
+    <a class="btn-primary" href="/Produit/Create">+ Nouveau produit</a>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>Type</th>
+                <th>Stock</th>
+                <th>Fournisseur</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model)
+            {
+                <tr>
+                    <td class="td-id">#@p.Id</td>
+                    <td class="td-primary">@p.Nom</td>
+                    <td>@p.Type</td>
+                    <td style="color: @(p.Stock < 10 ? "#ef4444" : p.Stock < 50 ? "#eab308" : "#22c55e"); font-weight:500">@p.Stock</td>
+                    <td>@p.Fournisseur</td>
+                    <td>
+                        <div class="flex-gap">
+                            <a class="btn-edit" href="/Produit/Edit/@p.Id">Modifier</a>
+                            <a class="btn-danger" href="/Produit/Delete/@p.Id" onclick="return confirm('Supprimer ce produit ?')">Supprimer</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

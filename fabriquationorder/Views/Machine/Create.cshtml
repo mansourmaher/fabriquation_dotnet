@@ -1,0 +1,34 @@
+﻿@model FabricationDotNet.Models.Machine
+@{
+    ViewData["Title"] = "Nouvelle Machine"; Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-header">
+    <p class="page-tag" style="color:#22c55e">Parc machines</p>
+    <h1 class="page-title">Nouvelle machine</h1>
+</div>
+
+<div class="form-card">
+    <form method="post" action="/Machine/Create">
+        <div class="form-group">
+            <label class="form-label">Nom</label>
+            <input class="form-control" name="Nom" placeholder="Nom de la machine" />
+        </div>
+        <div class="form-group">
+            <label class="form-label">État</label>
+            <select class="form-control" name="Etat">
+                <option value="OPERATIONNELLE">OPERATIONNELLE</option>
+                <option value="MAINTENANCE">MAINTENANCE</option>
+                <option value="HORS_SERVICE">HORS SERVICE</option>
+            </select>
+        </div>
+        <div class="form-group">
+            <label class="form-label">Dernière maintenance</label>
+            <input class="form-control" type="date" name="DerniereMaintenance" />
+        </div>
+        <div class="form-actions">
+            <button class="btn-primary" type="submit">Créer</button>
+            <a class="btn-ghost" href="/Machine">Annuler</a>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,35 @@
+﻿@model FabricationDotNet.Models.Produit
+@{
+    ViewData["Title"] = "Modifier Produit"; Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-header">
+    <p class="page-tag" style="color:#3b82f6">Inventaire</p>
+    <h1 class="page-title">Modifier produit</h1>
+</div>
+
+<div class="form-card">
+    <form method="post" action="/Produit/Edit">
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <div class="form-group">
+            <label class="form-label">Nom</label>
+            <input class="form-control" name="Nom" value="@Model.Nom" />
+        </div>
+        <div class="form-group">
+            <label class="form-label">Type</label>
+            <input class="form-control" name="Type" value="@Model.Type" />
+        </div>
+        <div class="form-group">
+            <label class="form-label">Stock</label>
+            <input class="form-control" type="number" name="Stock" value="@Model.Stock" />
+        </div>
+        <div class="form-group">
+            <label class="form-label">Fournisseur</label>
+            <input class="form-control" name="Fournisseur" value="@Model.Fournisseur" />
+        </div>
+        <div class="form-actions">
+            <button class="btn-primary" type="submit">Mettre à jour</button>
+            <a class="btn-ghost" href="/Produit">Annuler</a>
+        </div>
+    </form>
+</div>

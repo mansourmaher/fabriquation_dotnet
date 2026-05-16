@@ -1,0 +1,36 @@
+﻿@model FabricationDotNet.Models.Employe
+@{
+    ViewData["Title"] = "Nouvel Employé"; Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-header">
+    <p class="page-tag" style="color:#a855f7">Ressources humaines</p>
+    <h1 class="page-title">Nouvel employé</h1>
+</div>
+
+<div class="form-card">
+    <form method="post" action="/Employe/Create">
+        <div class="form-group">
+            <label class="form-label">Nom complet</label>
+            <input class="form-control" name="Nom" placeholder="Prénom Nom" />
+        </div>
+        <div class="form-group">
+            <label class="form-label">Poste</label>
+            <input class="form-control" name="Poste" placeholder="Technicien, Opérateur..." />
+        </div>
+        <div class="form-group">
+            <label class="form-label">Machine assignée</label>
+            <select class="form-control" name="MachineAssigneeId">
+                <option value="">Aucune machine</option>
+                @foreach (var m in ViewBag.Machines as IEnumerable<FabricationDotNet.Models.Machine>)
+                {
+                    <option value="@m.Id">@m.Nom</option>
+                }
+            </select>
+        </div>
+        <div class="form-actions">
+            <button class="btn-primary" type="submit">Créer</button>
+            <a class="btn-ghost" href="/Employe">Annuler</a>
+        </div>
+    </form>
+</div>

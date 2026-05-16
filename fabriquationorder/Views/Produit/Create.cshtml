@@ -1,0 +1,39 @@
+﻿@model FabricationDotNet.Models.Produit
+@{
+    ViewData["Title"] = "Nouveau Produit";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="page-header">
+    <p class="page-tag" style="color:#3b82f6">Inventaire</p>
+    <h1 class="page-title">Nouveau produit</h1>
+</div>
+
+<div class="form-card">
+    <form method="post" action="/Produit/Create">
+        <div class="form-group">
+            <label class="form-label">Nom</label>
+            <input class="form-control" name="Nom" value="@Model?.Nom" placeholder="Nom du produit" />
+            @Html.ValidationMessage("Nom", new { style = "color:#ef4444; font-size:11px; margin-top:4px; display:block;" })
+        </div>
+        <div class="form-group">
+            <label class="form-label">Type</label>
+            <input class="form-control" name="Type" value="@Model?.Type" placeholder="Type / catégorie" />
+            @Html.ValidationMessage("Type", new { style = "color:#ef4444; font-size:11px; margin-top:4px; display:block;" })
+        </div>
+        <div class="form-group">
+            <label class="form-label">Stock</label>
+            <input class="form-control" type="number" name="Stock" value="@Model?.Stock" />
+            @Html.ValidationMessage("Stock", new { style = "color:#ef4444; font-size:11px; margin-top:4px; display:block;" })
+        </div>
+        <div class="form-group">
+            <label class="form-label">Fournisseur</label>
+            <input class="form-control" name="Fournisseur" value="@Model?.Fournisseur" placeholder="Nom du fournisseur" />
+            @Html.ValidationMessage("Fournisseur", new { style = "color:#ef4444; font-size:11px; margin-top:4px; display:block;" })
+        </div>
+        <div class="form-actions">
+            <button class="btn-primary" type="submit">Créer</button>
+            <a class="btn-ghost" href="/Produit">Annuler</a>
+        </div>
+    </form>
+</div>

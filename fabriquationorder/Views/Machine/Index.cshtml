@@ -1,0 +1,45 @@
+﻿@model IEnumerable<FabricationDotNet.Models.Machine>
+@{
+    ViewData["Title"] = "Machines"; Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="flex-between">
+    <div class="page-header">
+        <p class="page-tag" style="color:#22c55e">Parc machines</p>
+        <h1 class="page-title">Machines</h1>
+    </div>
+    <a class="btn-primary" href="/Machine/Create">+ Nouvelle machine</a>
+</div>
+
+<div class="card">
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Nom</th>
+                <th>État</th>
+                <th>Dernière maintenance</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in Model)
+            {
+                <tr>
+                    <td class="td-id">#@m.Id</td>
+                    <td class="td-primary">@m.Nom</td>
+                    <td>
+                        <span class="badge badge-@m.Etat.ToLower()">@m.Etat.Replace("_", " ")</span>
+                    </td>
+                    <td>@m.DerniereMaintenance.ToString("dd/MM/yyyy")</td>
+                    <td>
+                        <div class="flex-gap">
+                            <a class="btn-edit" href="/Machine/Edit/@m.Id">Modifier</a>
+                            <a class="btn-danger" href="/Machine/Delete/@m.Id" onclick="return confirm('Supprimer cette machine ?')">Supprimer</a>
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

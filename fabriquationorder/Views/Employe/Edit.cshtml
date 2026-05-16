@@ -1,0 +1,32 @@
+﻿@model FabricationDotNet.Models.Employe
+@{ ViewData["Title"] = "Modifier Employé"; Layout = "~/Views/Shared/_Layout.cshtml"; }
+
+<div class="page-header">
+    <p class="page-tag" style="color:#a855f7">Ressources humaines</p>
+    <h1 class="page-title">Modifier employé</h1>
+</div>
+
+<div class="form-card">
+    <form method="post" action="/Employe/Edit">
+        <input type="hidden" name="Id" value="@Model.Id" />
+        <div class="form-group">
+            <label class="form-label">Nom complet</label>
+            <input class="form-control" name="Nom" value="@Model.Nom" />
+        </div>
+        <div class="form-group">
+            <label class="form-label">Poste</label>
+            <input class="form-control" name="Poste" value="@Model.Poste" />
+        </div>
+        <div class="form-group">
+            <label class="form-label">Machine assignée</label>
+            <select class="form-control" asp-for="MachineAssigneeId"
+                    asp-items="@(new SelectList(ViewBag.Machines as IEnumerable<FabricationDotNet.Models.Machine>, "Id", "Nom"))">
+                <option value="">Aucune machine</option>
+            </select>
+        </div>
+        <div class="form-actions">
+            <button class="btn-primary" type="submit">Mettre à jour</button>
+            <a class="btn-ghost" href="/Employe">Annuler</a>
+        </div>
+    </form>
+</div>
